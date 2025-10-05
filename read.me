@@ -1,0 +1,29 @@
+Pageable интересно очень. повторить.
+@RestControllerAdvice тоже интересно очень.
+
+//пагинация
+spring:
+  data:
+    web:
+      pageable:
+        default-page-size: 20        # если не указан size → 20
+        max-page-size: 100           # нельзя запросить больше 100 // server не падает из-за 100000 записей
+        page-parameter: page         # имя параметра (можно изменить)
+        size-parameter: size
+        one-indexed-parameters: false # page=0 — первая страница (по умолчанию)
+
+
+💡 Почему именно JWT?
+Потому что это самый частый паттерн для stateless REST API:
+клиент получает токен при входе и отправляет его в заголовке Authorization: Bearer <token>.
+
+
+Security plan:
+1. jwt auth filter extends oncePerRequestFilter
+2. jwtUtils
+3. Spring Security Config (beans: passwordEncoder + AuthManager(AuthConfig) + filterChain ( securityFilterChain )
+UserDetailsService (load by email and User.build..build())
+
+
+
+@UniqueConstraint - полезная хуйня. говорит бд, что значение должно быть уникальным.

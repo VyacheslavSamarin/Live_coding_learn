@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: task-service
+  datasource:
+    password: 123
+    username: 123
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb
+
+
+
+jwt:
+  secret: 235d646b813a334c5592b2e4ecc55360d9de1ed38b61ee6d99caad438077ebfd
+  expiration: 1000000
